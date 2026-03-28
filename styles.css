@@ -1,0 +1,61 @@
+/*
+ * Twitter Detox Extension - Styles
+ * Hides algorithmic and potentially triggering content
+ */
+
+/* ============================================
+   HIDE "FOR YOU" TAB
+   ============================================ */
+
+/* Hide the For You tab in the home timeline navigation */
+[role="tablist"] > div:first-child,
+[role="tab"][href="/home"]:first-of-type {
+  display: none !important;
+}
+
+/* ============================================
+   HIDE TRENDING / EXPLORE SIDEBAR
+   ============================================ */
+
+/* Hide "What's happening" trending section */
+[aria-label="Timeline: Trending now"],
+[data-testid="sidebarColumn"] section[aria-labelledby*="accessible-list"] {
+  display: none !important;
+}
+
+/* Hide "Who to follow" suggestions (optional - comment out if you want to keep) */
+[data-testid="sidebarColumn"] [data-testid="UserCell"] {
+  /* display: none !important; */
+}
+
+/* ============================================
+   HIDE EXPLORE PAGE CONTENT (optional)
+   ============================================ */
+
+/* Uncomment below to hide Explore page trends */
+/*
+[aria-label="Timeline: Explore"] {
+  display: none !important;
+}
+*/
+
+/* ============================================
+   HIDE "POSTS YOU MIGHT LIKE" / SUGGESTED POSTS
+   ============================================ */
+
+/* Hide injected suggested content in timeline */
+[data-testid="cellInnerDiv"]:has(span:contains("Posts you might like")),
+[data-testid="cellInnerDiv"]:has(span:contains("Suggested for you")) {
+  display: none !important;
+}
+
+/* ============================================
+   REDUCE VISUAL CLUTTER (optional)
+   ============================================ */
+
+/* Hide premium/verification prompts */
+[href="/i/verified-choose"],
+[href*="twitter_blue"],
+[data-testid="verificationBadge-container"] + div:has([href="/i/verified-choose"]) {
+  display: none !important;
+}

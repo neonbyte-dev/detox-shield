@@ -1,0 +1,106 @@
+/*
+ * Detox Shield - YouTube Cleanup
+ * Hides Shorts and algorithmic content
+ */
+
+/* ============================================
+   HIDE SHORTS SHELF ON HOMEPAGE
+   ============================================ */
+
+/* Shorts shelf in home feed (NOT section-level selectors that nuke search results) */
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+[is-shorts],
+ytd-shelf-renderer:has(ytd-reel-shelf-renderer),
+ytd-shelf-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Shorts tab in navigation */
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+a[title="Shorts"] {
+  display: none !important;
+}
+
+/* Shorts shelf in search results */
+ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* ============================================
+   HIDE SHORTS IN SEARCH / SIDEBAR / RECS
+   ============================================ */
+
+/* Shorts detected by overlay-style attribute (homepage, recs) */
+ytd-compact-video-renderer:has([overlay-style="SHORTS"]),
+ytd-video-renderer:has([overlay-style="SHORTS"]),
+ytd-grid-video-renderer:has([overlay-style="SHORTS"]) {
+  display: none !important;
+}
+
+/* Shorts detected by /shorts/ URL in links (search results, newer UI) */
+ytd-video-renderer:has(a[href*="/shorts/"]),
+ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+ytd-grid-video-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Newer YouTube ViewModel elements for Shorts */
+ytd-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+ytd-reel-item-renderer,
+yt-lockup-view-model:has(a[href*="/shorts/"]),
+ytd-lockup-view-model:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+/* Shorts overlay indicator */
+[overlay-style="SHORTS"] {
+  display: none !important;
+}
+
+/* Hide any shelf whose heading says "Shorts" (not section-level) */
+ytd-rich-shelf-renderer:has(span#title:empty ~ [title="Shorts"]),
+ytd-shelf-renderer:has(#title:empty ~ [title="Shorts"]) {
+  display: none !important;
+}
+
+/* Shorts chips/tabs in search filter bar */
+yt-chip-cloud-chip-renderer:has([title="Shorts"]),
+a[title="Shorts"],
+yt-chip-cloud-chip-renderer[chip-style="STYLE_HOME_FILTER"]:has(yt-formatted-string[title="Shorts"]) {
+  display: none !important;
+}
+
+/* ============================================
+   HIDE SHORTS BUTTON IN LEFT SIDEBAR
+   ============================================ */
+
+ytd-guide-entry-renderer:has(yt-icon[icon="TAB_SHORTS"]),
+ytd-mini-guide-entry-renderer:has(yt-icon[icon="TAB_SHORTS"]) {
+  display: none !important;
+}
+
+/* Alternative selector for Shorts nav item */
+#endpoint[href="/shorts"] {
+  display: none !important;
+}
+
+tp-yt-paper-item:has(a[href="/shorts"]) {
+  display: none !important;
+}
+
+/* ============================================
+   OPTIONAL: HIDE OTHER ALGORITHMIC CONTENT
+   ============================================ */
+
+/* Hide "Breaking News" shelf */
+ytd-rich-shelf-renderer[is-news] {
+  display: none !important;
+}
+
+/* Hide "Trending" shelf */
+ytd-rich-shelf-renderer:has([aria-label*="Trending"]) {
+  display: none !important;
+}

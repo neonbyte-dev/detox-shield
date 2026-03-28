@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detox Shield - Stay Strong</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Shield Icon -->
+    <div class="shield-icon">🛡️</div>
+
+    <!-- Main Message -->
+    <h1 class="title">Site Blocked</h1>
+
+    <!-- Streak Counter -->
+    <div class="streak-container">
+      <div class="streak-number" id="streakDays">0</div>
+      <div class="streak-label">days on your detox journey</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+      <div class="progress-label">
+        <span id="progressText">Day 0 of 180</span>
+        <span class="progress-goal">Goal: 6 months</span>
+      </div>
+    </div>
+
+    <!-- Affirmation -->
+    <div class="affirmation-container">
+      <div class="affirmation-quote">"</div>
+      <p class="affirmation" id="affirmation">Loading...</p>
+    </div>
+
+    <!-- Reminder -->
+    <div class="reminder">
+      <p><strong>Remember:</strong></p>
+      <p>The craving will pass in 15 minutes if you don't feed it.</p>
+      <p>You had peace for 6 months. That's your real baseline.</p>
+      <p>This urge is the loop trying to survive. Let it die.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats" id="stats">
+      <p>Blocked attempts today: <span id="todayCount">0</span></p>
+      <p>Total blocks: <span id="totalCount">0</span></p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn btn-primary" onclick="goHome()">Return to Safety</button>
+      <button class="btn btn-secondary" onclick="closeTab()">Close Tab</button>
+    </div>
+
+    <!-- Breathe reminder -->
+    <div class="breathe">
+      <p>Take a breath. This feeling will pass.</p>
+    </div>
+
+  </div>
+
+  <script src="blocked.js"></script>
+</body>
+</html>
